@@ -1,6 +1,7 @@
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import CricLogo from '../assets/cric-cisr-logo.svg';
+import ThemeToggle from './ThemeToggle';
 
 interface NavigationProps {
   language: 'fr' | 'en';
@@ -90,7 +91,8 @@ export default function Navigation({ language, setLanguage }: NavigationProps) {
             {renderLinks('desktop')}
           </div>
 
-          <div className="hidden md:flex">
+          <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle />
             <LanguageToggle variant="desktop" />
           </div>
 
@@ -115,7 +117,14 @@ export default function Navigation({ language, setLanguage }: NavigationProps) {
             >
               {language === 'fr' ? 'Prendre rendez-vous' : 'Book a consultation'}
             </button>
-            <LanguageToggle variant="mobile" />
+            <div className="flex gap-3">
+              <div className="flex-shrink-0">
+                <ThemeToggle />
+              </div>
+              <div className="flex-grow">
+                <LanguageToggle variant="mobile" />
+              </div>
+            </div>
           </div>
         </div>
       )}

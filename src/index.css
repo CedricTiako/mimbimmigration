@@ -7,10 +7,24 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --color-bg-main: #0B1F34;
+    --color-text-main: #FFFFFF;
+    --color-brand-red: #D51C29;
+    --color-brand-navy: #0B1F34;
+    --color-brand-light: #1E293B;
+  }
+
+  .light {
+    color-scheme: light;
+    --color-bg-main: #FFFFFF;
+    --color-text-main: #0B1F34;
+    --color-brand-red: #D51C29;
+    --color-brand-navy: #0B1F34;
+    --color-brand-light: #E5ECF4;
   }
 
   body {
-    @apply bg-brand-navy text-white font-body antialiased;
+    @apply bg-bg-main text-text-main font-body antialiased;
   }
 
   h1,

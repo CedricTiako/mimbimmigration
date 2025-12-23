@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTheme } from './hooks/useTheme';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import LegalCompliance from './components/LegalCompliance';
@@ -12,9 +13,10 @@ import Footer from './components/Footer';
 
 function App() {
   const [language, setLanguage] = useState<'fr' | 'en'>('fr');
+  const { theme } = useTheme();
 
   return (
-    <div className="min-h-screen bg-brand-gradient text-white">
+    <div className={`min-h-screen bg-brand-gradient text-text-main ${theme === 'light' ? 'light' : 'dark'}`}>
       <Navigation language={language} setLanguage={setLanguage} />
       <Hero language={language} />
       <LegalCompliance language={language} />
